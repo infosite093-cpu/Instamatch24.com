@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: #2b2b2b;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .top-bar.success {
+      background-color: #2e8b3c;
+      text-transform: none;
+      font-weight: 500;
+    }
+
+    .close-btn {
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 32px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #222222;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .brand-logo span {
+      color: #c61c22;
+    }
+
+    .sub-text {
+      text-align: center;
+      color: #333333;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      max-width: 310px;
+    }
+
+    .form-group {
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .input-line {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid #cccccc;
+      padding: 10px 4px;
+      font-size: 15px;
+      color: #222222;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-line:focus {
+      border-bottom-color: #c61c22;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-red {
+      background-color: #c61c22;
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #333333;
+      border: 1.5px solid #cccccc;
+      margin-top: 12px;
+    }
+
+    .divider-or {
+      margin: 16px 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .link-row {
+      width: 100%;
+      text-align: right;
+      margin-top: 12px;
+    }
+
+    .text-link {
+      color: #c61c22;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* OTP Boxes */
+    .otp-boxes {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .otp-input {
+      width: 44px;
+      height: 48px;
+      border: 1.5px solid #cccccc;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .otp-input:focus {
+      border-color: #2e8b3c;
+    }
+
+    .timer-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 4px solid #35a849;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #35a849;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+
+    /* Bottom Dark Banner */
+    .bottom-banner {
+      background-color: #2b2b2b;
+      color: #ffffff;
+      padding: 22px 24px;
+    }
+
+    .bottom-banner h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .bottom-banner p {
+      font-size: 13px;
+      color: #d0d0d0;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top Status Header -->
+    <div id="topHeader" class="top-bar">
+      <span id="headerTitle">LOGIN WITH OTP</span>
+      <span class="close-btn" onclick="showScreen('otpLogin')">&times;</span>
+    </div>
+
+    <!-- SCREEN 1: LOGIN WITH OTP -->
+    <div id="screen-otpLogin" class="main-content">
+      <div class="brand-logo">MY<span>PORTAL</span></div>
+
+      <div class="form-group">
+        <input type="tel" id="mobileInput" class="input-line" placeholder="Mobile Number" maxlength="10" />
+      </div>
+
+      <button class="btn btn-red" onclick="sendOTP()">SUBMIT</button>
+
+      <div class="divider-or">or</div>
+
+      <button class="btn btn-outline" onclick="showScreen('passwordLogin')">LOGIN WITH PASSWORD</button>
+    </div>
+
+    <!-- SCREEN 2: VERIFY 6-DIGIT OTP -->
+    <div id="screen-verifyOtp" class="main-content hidden">
+      <div class="brand-logo">MY<span>PORTAL</span></div>
+
+      <p class="sub-text">
+        Verify your account by entering the 6 digit code that we sent to <strong id="maskedMobile">XXXXXX0000</strong>
+      </p>
+
+      <div class="otp-boxes">
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 0)" />
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 1)" />
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 2)" />
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 3)" />
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 4)" />
+        <input type="text" maxlength="1" class="otp-input" oninput="moveNext(this, 5)" />
+      </div>
+
+      <div class="timer-circle" id="timerDisplay">59</div>
+
+      <button class="btn btn-red" onclick="verifyLogin()">LOGIN</button>
+      <button class="btn btn-outline" onclick="showScreen('otpLogin')">BACK TO LOGIN</button>
+    </div>
+
+    <!-- SCREEN 3: LOGIN WITH PASSWORD -->
+    <div id="screen-passwordLogin" class="main-content hidden">
+      <div class="brand-logo">MY<span>PORTAL</span></div>
+
+      <div class="form-group">
+        <input type="text" id="loginUser" class="input-line" placeholder="Username" />
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="loginPass" class="input-line" placeholder="Password" />
+      </div>
+
+      <button class="btn btn-red" onclick="passwordSubmit()">LOGIN</button>
+
+      <div class="link-row">
+        <span class="text-link" onclick="showScreen('forgotPassword')">Forgot Password?</span>
+      </div>
+
+      <button class="btn btn-outline" onclick="showScreen('otpLogin')">LOGIN WITH OTP</button>
+    </div>
+
+    <!-- SCREEN 4: FORGOT PASSWORD -->
+    <div id="screen-forgotPassword" class="main-content hidden">
+      <div class="brand-logo">MY<span>PORTAL</span></div>
+
+      <p class="sub-text">
+        Enter your Username and Registered Mobile number we'll send a OTP to reset your password.
+      </p>
+
+      <div class="form-group">
+        <input type="text" id="fpUsername" class="input-line" placeholder="Username" />
+      </div>
+
+      <div class="form-group">
+        <input type="tel" id="fpMobile" class="input-line" placeholder="Mobile No" maxlength="10" />
+      </div>
+
+      <button class="btn btn-red" onclick="sendForgotOTP()">SEND OTP</button>
+      <button class="btn btn-outline" onclick="showScreen('passwordLogin')">BACK TO LOGIN</button>
+    </div>
+
+    <!-- Bottom Join Banner -->
+    <div class="bottom-banner">
+      <h3>New to MyPortal?</h3>
+      <p>Join now and get access to all member features anytime, anywhere.</p>
+      <button class="btn btn-red" onclick="alert('Redirect to Registration Page')">JOIN NOW</button>
+    </div>
+  </div>
+
+  <script>
+    let countdown;
+
+    function showScreen(screenName) {
+      // Hide all screens
+      document.querySelectorAll('.main-content').forEach(el => el.classList.add('hidden'));
+      const topHeader = document.getElementById('topHeader');
+      const headerTitle = document.getElementById('headerTitle');
+      topHeader.classList.remove('success');
+      clearInterval(countdown);
+
+      if (screenName === 'otpLogin') {
+        document.getElementById('screen-otpLogin').classList.remove('hidden');
+        headerTitle.innerText = 'LOGIN WITH OTP';
+      } else if (screenName === 'verifyOtp') {
+        document.getElementById('screen-verifyOtp').classList.remove('hidden');
+        topHeader.classList.add('success');
+        headerTitle.innerText = 'OTP has been sent Successfully.';
+        startTimer();
+      } else if (screenName === 'passwordLogin') {
+        document.getElementById('screen-passwordLogin').classList.remove('hidden');
+        headerTitle.innerText = 'LOGIN';
+      } else if (screenName === 'forgotPassword') {
+        document.getElementById('screen-forgotPassword').classList.remove('hidden');
+        headerTitle.innerText = 'FORGOT PASSWORD';
+      }
+    }
+
+    function sendOTP() {
+      const mobile = document.getElementById('mobileInput').value.trim();
+      if (mobile.length < 10) {
+        alert('Please enter a valid 10-digit mobile number.');
+        return;
+      }
+      const last4 = mobile.slice(-4);
+      document.getElementById('maskedMobile').innerText = 'XXXXXX' + last4;
+      showScreen('verifyOtp');
+    }
+
+    function sendForgotOTP() {
+      const user = document.getElementById('fpUsername').value.trim();
+      const mobile = document.getElementById('fpMobile').value.trim();
+      if (!user || mobile.length < 10) {
+        alert('Please enter both Username and 10-digit Mobile No.');
+        return;
+      }
+      const last4 = mobile.slice(-4);
+      document.getElementById('maskedMobile').innerText = 'XXXXXX' + last4;
+      showScreen('verifyOtp');
+    }
+
+    function moveNext(el, index) {
+      const inputs = document.querySelectorAll('.otp-input');
+      if (el.value.length === 1 && index < inputs.length - 1) {
+        inputs[index + 1].focus();
+      }
+    }
+
+    function startTimer() {
+      let timeLeft = 59;
+      const timerEl = document.getElementById('timerDisplay');
+      timerEl.innerText = timeLeft;
+      countdown = setInterval(() => {
+        timeLeft--;
+        timerEl.innerText = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          timerEl.innerText = '0';
+        }
+      }, 1000);
+    }
+
+    function verifyLogin() {
+      let otp = '';
+      document.querySelectorAll('.otp-input').forEach(input => otp += input.value);
+      if (otp.length < 6) {
+        alert('Please enter the 6-digit OTP.');
+        return;
+      }
+      alert('Login Successful! (Connect Firebase Auth here for real OTP)');
+    }
+
+    function passwordSubmit() {
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (!user || !pass) {
+        alert('Please enter Username and Password.');
+        return;
+      }
+      alert('Login Successful! (Connect backend authentication here)');
+    }
+  </script>
+</body>
+</html>
